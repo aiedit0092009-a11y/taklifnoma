@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="theme-color" content="#f7f2f0" />
+    <title>Maxsus Taklifnoma 💌</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- FON: suzuvchi yuraklar -->
+    <div id="hearts" aria-hidden="true"></div>
+    <!-- KONFETTI -->
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <!-- ================= TAKLIFNOMA ================= -->
+    <main id="wrap">
+      <article class="card">
+        <div class="badge-row">
+          <div class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+              <path d="m3.5 7 8.5 6.5L20.5 7" />
+            </svg>
+          </div>
+        </div>
+        <p class="eyebrow d1">— Maxsus taklifnoma —</p>
+        <h1 class="script name d2" id="toName">Ufora</h1>
+        <div class="divider">
+          <span class="line"></span>
+          <span class="hrt">&#9829;</span>
+          <span class="line r"></span>
+        </div>
+        <blockquote class="msg d3" id="msgText"></blockquote>
+        <h2 class="script ask d4">Men bilan uchrashishga rozi bo'lasizmi?</h2>
+        <!-- 1-BOSQICH: Ha / Yo'q -->
+        <div class="row" id="stepAsk">
+          <button type="button" class="btn-yes" id="yesBtn">Ha 💕</button>
+          <span class="no-slot" id="noSlot">
+            <button type="button" class="btn-no" id="noBtn">Yo'q</button>
+          </span>
+          <p class="hint" id="hint"></p>
+        </div>
+        <!-- 2-BOSQICH: joy va vaqt -->
+        <div class="plan hidden" id="stepPlan">
+          <div>
+            <h3 class="script sub">Ajoyib! 🎉 Qayerga boramiz?</h3>
+            <div class="chips" id="placeChips"></div>
+          </div>
+          <div>
+            <h3 class="script sub">Qachon?</h3>
+            <div class="date-time-group">
+              <div class="input-group">
+                <label for="dateInput">📅 Kun:</label>
+                <input type="date" id="dateInput" class="date-input" />
+              </div>
+              <div class="input-group">
+                <label for="timeInput">🕐 Vaqt:</label>
+                <input type="time" id="timeInput" class="time-input" />
+              </div>
+            </div>
+            <p class="hint" id="dateHint">Iltimos, kun va vaqtni tanlang ✨</p>
+          </div>
+          <button type="button" class="btn-send" id="sendBtn" disabled>Yuborish 💌</button>
+          <p class="hint" id="sendHint">Joy, kun va vaqtni tanlang ✨</p>
+        </div>
+        <p class="script sign" id="fromName">— Xojiakbar</p>
+      </article>
+    </main>
+    <!-- ================= YAKUNIY EKRAN ================= -->
+    <section id="done" class="hidden">
+      <h1 class="script big">Ajoyib! 🎉</h1>
+      <p class="done-sub" id="doneSub"></p>
+      <p class="script done-bye" id="doneBye"></p>
+      <button type="button" class="btn-ghost" id="againBtn">← Taklifnomani qaytadan ko'rish</button>
+    </section>
+    <script src="./script.js"></script>
+  </body>
+</html>

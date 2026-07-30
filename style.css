@@ -1,0 +1,524 @@
+/* ===== SHRIFTLAR ===== */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap");
+
+/* ===== RANGLAR ===== */
+:root {
+  --script: "Pinyon Script", cursive;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --ink: #3a2b30;
+  --mut: #8b7a80;
+  --rose1: #f9c2d8;
+  --rose2: #e6467f;
+  --rose3: #c2185b;
+  --rose4: #9c0f45;
+  --grad: linear-gradient(135deg, #e6467f 0%, #c2185b 55%, #a30f4a 100%);
+}
+
+/* ===== ASOS ===== */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: var(--serif);
+  color: var(--ink);
+  background: radial-gradient(1100px 700px at 15% -10%, #fdeef4 0%, transparent 60%),
+    radial-gradient(900px 600px at 110% 20%, #f1e9ff 0%, transparent 55%),
+    linear-gradient(160deg, #f8f4f2 0%, #f3eeec 45%, #efe9ea 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+input {
+  font-family: inherit;
+}
+.hidden {
+  display: none !important;
+}
+
+/* ===== FON: SUZUVCHI YURAKLAR ===== */
+#hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+#hearts span {
+  position: absolute;
+  bottom: -40px;
+  user-select: none;
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes floatUp {
+  0% {
+    transform: translate3d(0, 20vh, 0) scale(0.7) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  90% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(var(--drift, 30px), -110vh, 0) scale(1.1) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+/* ===== KONFETTI ===== */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+}
+
+/* ===== KARTA ===== */
+#wrap {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+.card {
+  background: rgba(251, 248, 247, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 34px;
+  padding: 40px 24px;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(58, 43, 48, 0.04), 0 12px 30px -12px rgba(58, 43, 48, 0.18),
+    0 40px 80px -40px rgba(160, 20, 80, 0.28);
+  animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.d1 {
+  animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.d2 {
+  animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+.d3 {
+  animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+}
+.d4 {
+  animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+@media (min-width: 640px) {
+  #wrap {
+    padding-top: 48px;
+  }
+  .card {
+    padding: 48px 40px;
+  }
+}
+
+/* ===== KONVERT NISHONI ===== */
+.badge-row {
+  display: flex;
+  justify-content: center;
+}
+.badge {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-image: var(--grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 8px rgba(249, 194, 216, 0.25), 0 14px 30px -12px rgba(194, 24, 91, 0.55);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+.badge svg {
+  width: 36px;
+  height: 36px;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+/* ===== MATNLAR ===== */
+.script {
+  font-family: var(--script);
+  font-weight: 400;
+}
+.eyebrow {
+  margin: 24px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.name {
+  margin: 4px 0 0;
+  font-size: 60px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+@media (min-width: 640px) {
+  .name {
+    font-size: 72px;
+  }
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 160px;
+  margin: 16px auto 0;
+}
+.divider .line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose1));
+}
+.divider .line.r {
+  background: linear-gradient(270deg, transparent, var(--rose1));
+}
+.divider .hrt {
+  color: var(--rose2);
+  font-size: 18px;
+  line-height: 1;
+}
+.msg {
+  position: relative;
+  max-width: 420px;
+  margin: 28px auto 0;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(249, 194, 216, 0.2);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.65;
+  color: rgba(58, 43, 48, 0.85);
+}
+.msg::before {
+  content: "\201C";
+  position: absolute;
+  left: 12px;
+  top: 2px;
+  font-size: 32px;
+  font-style: normal;
+  color: rgba(230, 70, 127, 0.45);
+}
+@media (min-width: 640px) {
+  .msg {
+    font-size: 19px;
+  }
+}
+.ask {
+  margin: 32px 0 0;
+  font-size: 2.6rem;
+  line-height: 1.15;
+  color: var(--rose4);
+}
+@media (min-width: 640px) {
+  .ask {
+    font-size: 3rem;
+  }
+}
+.sub {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.2;
+  color: var(--rose4);
+}
+.sign {
+  margin: 36px 0 0;
+  font-size: 30px;
+  color: rgba(58, 43, 48, 0.75);
+}
+.hint {
+  width: 100%;
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--mut);
+}
+
+/* ===== HA / YO'Q ===== */
+.row {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.btn-yes {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 14px 36px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  background-image: var(--grad);
+  box-shadow: 0 16px 34px -14px rgba(194, 24, 91, 0.95);
+  transition: transform 0.3s ease, filter 0.2s ease;
+}
+.btn-yes:hover {
+  filter: brightness(1.1);
+}
+.no-slot {
+  display: inline-block;
+  vertical-align: middle;
+}
+.btn-no {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 14px 36px;
+  font-size: 18px;
+  color: rgba(58, 43, 48, 0.7);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(249, 194, 216, 0.7);
+  box-shadow: 0 8px 22px -10px rgba(58, 43, 48, 0.55);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  transition: color 0.2s ease;
+}
+.btn-no:hover {
+  color: var(--rose3);
+}
+.btn-no.flying {
+  position: fixed;
+  z-index: 100;
+  margin: 0;
+  transition: left 0.28s ease-out, top 0.28s ease-out, transform 0.28s ease-out, color 0.2s ease;
+}
+
+/* ===== REJA (joy / vaqt) ===== */
+.plan {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.plan > div {
+  width: 100%;
+}
+.chips {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.chip {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 17px;
+  color: rgba(58, 43, 48, 0.8);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(249, 194, 216, 0.6);
+  box-shadow: 0 6px 18px -14px rgba(58, 43, 48, 0.8);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.chip:hover {
+  background: #fff;
+  border-color: rgba(230, 70, 127, 0.5);
+}
+.chip:active {
+  transform: scale(0.95);
+}
+.chip.active {
+  color: #fff;
+  border-color: transparent;
+  background-image: var(--grad);
+  transform: scale(1.04);
+  box-shadow: 0 14px 30px -12px rgba(194, 24, 91, 0.9);
+}
+.chip .em {
+  margin-right: 6px;
+}
+
+/* ===== DATE/TIME INPUTS ===== */
+.date-time-group {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 280px;
+  gap: 6px;
+}
+.input-group label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  font-family: var(--serif);
+  letter-spacing: 0.5px;
+}
+.date-input,
+.time-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 2px solid rgba(249, 194, 216, 0.5);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-family: var(--serif);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+}
+.date-input:focus,
+.time-input:focus {
+  border-color: var(--rose2);
+  box-shadow: 0 0 0 4px rgba(230, 70, 127, 0.15);
+}
+.date-input:hover,
+.time-input:hover {
+  border-color: var(--rose2);
+}
+.date-input:disabled,
+.time-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.date-input::placeholder,
+.time-input::placeholder {
+  color: var(--mut);
+  opacity: 0.6;
+}
+
+/* ===== SEND BUTTON ===== */
+.btn-send {
+  width: 100%;
+  max-width: 280px;
+  border-radius: 999px;
+  padding: 16px 40px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #fff;
+  background-image: var(--grad);
+  box-shadow: 0 18px 36px -14px rgba(194, 24, 91, 0.95);
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+.btn-send:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.btn-send:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.btn-send:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: saturate(0.5);
+  box-shadow: none;
+}
+
+/* ===== YAKUNIY EKRAN ===== */
+#done {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#done .big {
+  margin: 0;
+  font-size: 60px;
+  line-height: 1.15;
+  color: var(--rose4);
+}
+@media (min-width: 640px) {
+  #done .big {
+    font-size: 96px;
+  }
+}
+.done-sub {
+  margin: 16px 0 0;
+  font-size: 18px;
+  color: rgba(58, 43, 48, 0.8);
+  white-space: pre-line;
+}
+@media (min-width: 640px) {
+  .done-sub {
+    font-size: 24px;
+  }
+}
+.done-bye {
+  margin: 24px 0 0;
+  font-size: 30px;
+  color: rgba(194, 24, 91, 0.8);
+}
+@media (min-width: 640px) {
+  .done-bye {
+    font-size: 36px;
+  }
+}
+.btn-ghost {
+  margin-top: 40px;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 16px;
+  color: var(--rose3);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(230, 70, 127, 0.4);
+  transition: background 0.2s ease;
+}
+.btn-ghost:hover {
+  background: #fff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .date-time-group {
+    gap: 12px;
+  }
+  .input-group {
+    max-width: 100%;
+  }
+  .date-input,
+  .time-input {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+}
